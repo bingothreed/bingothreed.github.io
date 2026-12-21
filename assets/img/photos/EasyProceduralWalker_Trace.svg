@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="510" viewBox="0 0 960 510" role="img" aria-labelledby="title desc">
+  <title id="title">Foot height and vertical trace on a flat floor</title>
+  <desc id="desc">The ray starts 30 cm above the foot bone and goes down 60 cm. A foot bone 4 cm above the floor needs a heel height of 4 cm. Distances are schematic.</desc>
+  <defs>
+    <pattern id="ground" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path d="M-1 1L15 17 M15 1L31 17" stroke="#436074" stroke-width="3"/>
+    </pattern>
+  </defs>
+  <rect width="960" height="510" rx="18" fill="#112332"/>
+  <g font-family="Arial, sans-serif" fill="#f3faff">
+    <text x="30" y="47" font-weight="bold" font-size="30">EPW Trace</text>
+    <text x="930" y="46" text-anchor="end" fill="#bdd2de" font-size="22">Side view  ·  Flat ground</text>
+    <path stroke="#365366" stroke-width="2" d="M30 72H930"/>
+    <path stroke="#658598" stroke-width="2" stroke-dasharray="8 7" d="M284 117H475 M588 117H666 M284 437H472 M465 277H666"/>
+    <path fill="url(#ground)" d="M30 314H930V340H30Z"/>
+    <path stroke="#89a9b8" stroke-width="3" d="M30 313H930"/>
+    <path d="M405 174L455 261" fill="none" stroke="#53768c" stroke-width="35" stroke-linecap="round"/>
+    <path d="M424 308V276Q424 252 449 252H470L505 277L558 287Q572 290 572 308Z" fill="#365c72" stroke="#b1ccdb" stroke-width="3"/>
+    <path d="M465 117V437" stroke="#67e5d0" stroke-width="5"/>
+    <circle cx="465" cy="117" r="7" fill="#67e5d0"/>
+    <path d="M453 424L465 440L477 424" fill="#67e5d0"/>
+    <path d="M284 128V426 M666 128V266" fill="none" stroke="#67e5d0" stroke-width="3"/>
+    <path d="M284 117l-9 17h18Z M284 437l-9 -17h18Z M666 117l-9 17h18Z M666 277l-9 -17h18Z" fill="#67e5d0"/>
+    <circle cx="465" cy="277" r="11" fill="#ffc163" stroke="#112332" stroke-width="3"/>
+    <circle cx="465" cy="313" r="7" fill="#67e5d0"/>
+    <path d="M479 277H499L523 242H623 M577 277H609 M599 277V313 M584 313H609 M599 295H657L690 361H722" fill="none" stroke="#ffc163" stroke-width="2.5"/>
+    <g font-size="24" font-weight="bold">
+      <text x="44" y="210">Leg Ray Length</text>
+      <text x="44" y="245" fill="#67e5d0">60 cm</text>
+      <text x="695" y="179">Leg Ray Offset</text>
+      <text x="695" y="214" fill="#67e5d0">30 cm</text>
+      <text x="523" y="229" fill="#ffc163">IKBone</text>
+      <text x="624" y="395">Default Heel Height</text>
+      <text x="624" y="430" fill="#ffc163">4 cm in this example</text>
+    </g>
+    <g font-size="21" fill="#bdd2de">
+      <text x="485" y="124">Ray start</text>
+      <text x="485" y="444">Ray end</text>
+      <text x="43" y="301">Sole on floor</text>
+      <text x="30" y="483">The ray reaches 30 cm below the foot bone with the default settings.</text>
+    </g>
+  </g>
+</svg>

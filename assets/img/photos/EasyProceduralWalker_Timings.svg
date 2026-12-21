@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="496" viewBox="0 0 960 496" role="img" aria-labelledby="title desc">
+  <title id="title">Manual Timings for two alternating groups</title>
+  <desc id="desc">Top views facing up. Count from the front, left to right in each row. The biped has timings 0, 1. The diagonal trot uses 0, 1, 1, 0. Alternating tripods use 0, 1, 1, 0, 0, 1.</desc>
+  <defs>
+    <g id="pair">
+      <path d="M-95 0 L-57 -10 L0 0 L57 -10 L95 0" fill="none" stroke="#8aa8b7" stroke-width="10" stroke-linejoin="round"/>
+      <circle cx="-95" r="30" fill="#67e5d0"/>
+      <rect x="65" y="-30" width="60" height="60" rx="9" fill="#ffc163"/>
+    </g>
+    <g id="forward">
+      <use href="#pair"/>
+      <text x="-95" y="11">0</text>
+      <text x="95" y="11">1</text>
+    </g>
+    <g id="reverse">
+      <use href="#pair" transform="scale(-1 1)"/>
+      <text x="-95" y="11">1</text>
+      <text x="95" y="11">0</text>
+    </g>
+    <g id="head">
+      <path d="M-13 5 L0 -9 L13 5" fill="none" stroke="#f6fdff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </defs>
+  <rect width="960" height="496" rx="18" fill="#112332"/>
+  <g font-family="Arial, sans-serif" font-weight="bold" fill="#f4f9fd">
+    <text x="30" y="49" font-size="30">Manual Timings</text>
+    <g font-size="23">
+      <circle cx="613" cy="39" r="12" fill="#67e5d0"/>
+      <text x="635" y="47">Group 0</text>
+      <rect x="776" y="27" width="24" height="24" rx="4" fill="#ffc163"/>
+      <text x="811" y="47">Group 1</text>
+    </g>
+    <path d="M30 76H930 M320 100V466 M640 100V466" fill="none" stroke="#365366" stroke-width="2"/>
+    <g text-anchor="middle">
+      <g font-size="25">
+        <text x="160" y="122">Biped</text>
+        <text x="480" y="122">Diagonal trot</text>
+        <text x="800" y="122">Alternating tripods</text>
+      </g>
+      <g fill="#102438" font-size="31">
+        <use href="#forward" x="160" y="287"/>
+        <use href="#forward" x="480" y="224"/>
+        <use href="#reverse" x="480" y="350"/>
+        <use href="#forward" x="800" y="196"/>
+        <use href="#reverse" x="800" y="287"/>
+        <use href="#forward" x="800" y="378"/>
+      </g>
+      <g stroke="#8aa8b7" stroke-width="3" fill="#274356">
+        <rect x="123" y="221" width="74" height="132" rx="37"/>
+        <rect x="443" y="178" width="74" height="218" rx="37"/>
+        <rect x="763" y="159" width="74" height="256" rx="37"/>
+      </g>
+      <use href="#head" x="160" y="253"/>
+      <use href="#head" x="480" y="210"/>
+      <use href="#head" x="800" y="191"/>
+      <g font-family="Consolas, monospace" font-weight="normal" font-size="26" fill="#d8e8f1">
+        <text x="160" y="460">0, 1</text>
+        <text x="480" y="460">0, 1, 1, 0</text>
+        <text x="800" y="460">0, 1, 1, 0, 0, 1</text>
+      </g>
+    </g>
+  </g>
+</svg>

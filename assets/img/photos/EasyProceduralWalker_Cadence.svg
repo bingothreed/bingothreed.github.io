@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="394" viewBox="0 0 960 394" role="img" aria-labelledby="title desc">
+  <title id="title">Two alternating groups moving at 120 cm per second</title>
+  <desc id="desc">Six steps of 20 cm in one second. Group 0 contacts at 0, 40 and 80 cm. Group 1 contacts at 20, 60 and 100 cm. Group 0 starts the next second at 120 cm.</desc>
+  <rect width="960" height="394" rx="18" fill="#112332"/>
+  <g font-family="Arial, sans-serif" font-size="23" fill="#f4f9fd">
+    <text x="32" y="47" font-weight="bold" font-size="30">One second at 120 cm/s</text>
+    <text x="927" y="47" text-anchor="end" fill="#bdd2de">6 steps   ·   3 cycles per leg</text>
+    <path stroke="#365366" stroke-width="2" d="M30 72H930"/>
+    <g text-anchor="middle">
+      <text x="216" y="114" fill="#67e5d0" font-weight="bold">One leg cycle · 40 cm</text>
+      <path d="M84 143V131H348V143" stroke="#67e5d0" stroke-width="3" fill="none"/>
+      <text x="675" y="114" fill="#d2e1ec">One group step · 20 cm</text>
+      <path d="M612 143V131H744V143" stroke="#bdd2de" stroke-width="3" fill="none"/>
+      <path d="M84 188H876" stroke="#7f98a8" stroke-width="4"/>
+      <g stroke="#49697e" stroke-width="2">
+        <path d="M84 218V245 M216 218V245 M348 218V245 M480 218V245 M612 218V245 M744 218V245 M876 218V245"/>
+      </g>
+      <g fill="#67e5d0">
+        <circle cx="84" cy="188" r="28"/><circle cx="348" cy="188" r="28"/><circle cx="612" cy="188" r="28"/>
+        <circle cx="876" cy="188" r="27" fill="#112332" stroke="#67e5d0" stroke-width="3" stroke-dasharray="6 4"/>
+      </g>
+      <g fill="#ffc163">
+        <rect x="188" y="160" width="56" height="56" rx="9"/><rect x="452" y="160" width="56" height="56" rx="9"/><rect x="716" y="160" width="56" height="56" rx="9"/>
+      </g>
+      <g fill="#112332" font-size="29" font-weight="bold">
+        <text x="84" y="198">0</text><text x="216" y="198">1</text><text x="348" y="198">0</text><text x="480" y="198">1</text><text x="612" y="198">0</text><text x="744" y="198">1</text><text x="876" y="198" fill="#67e5d0">0</text>
+      </g>
+      <g font-size="24">
+        <text x="84" y="276">0 cm</text><text x="216" y="276">20 cm</text><text x="348" y="276">40 cm</text><text x="480" y="276">60 cm</text><text x="612" y="276">80 cm</text><text x="744" y="276">100 cm</text><text x="876" y="276">120 cm</text>
+      </g>
+      <g fill="#bdd2de">
+        <text x="84" y="315">0 s</text><text x="480" y="315">0.5 s</text><text x="876" y="315">1 s</text>
+        <text x="480" y="367">The dashed contact starts the next second.</text>
+      </g>
+    </g>
+  </g>
+</svg>
