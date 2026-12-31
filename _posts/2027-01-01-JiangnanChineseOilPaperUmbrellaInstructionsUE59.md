@@ -16,6 +16,10 @@ image:
 
 **Jiangnan** is a set of customizable Chinese oil-paper umbrellas for Unreal Engine 5.9. One Blueprint, `BP_SevenSeries`, builds the umbrella around the grip. Start with a finished design, change the fittings by name and animate the opening at the speed of your shot.
 
+[Watch the full demo on YouTube](https://youtu.be/cUtIBWb8ejA) for a tour of all seven collections, Blueprint assembly, Control Rig animation, tassel physics and LOD switching.
+
+{% include embed/youtube.html id='cUtIBWb8ejA' %}
+
 | Jiangnan · Willow | Dream · Wisteria | Night · Phoenix |
 | :---: | :---: | :---: |
 | ![Willow branches on a pale canopy](/assets/img/photos/Jiangnan_Jiangnan.jpg) | ![Backlit wisteria and flower petals](/assets/img/photos/Jiangnan_Dream.jpg) | ![A gold phoenix on black paper](/assets/img/photos/Jiangnan_Night.jpg) |
@@ -351,24 +355,28 @@ For a repeatable procedural shot, key the wind clock if you need exact phase con
 
 ### 6.2 Compare Procedural and Physics
 
-![Two matching 28-rib umbrellas in Play with procedural tassels on the left and simulated tassels on the right](/assets/img/gifs/Jiangnan_Tassels.gif)
-_Press 3 in L_Collections. Watch the fringe tips and the jade pendant as the handles change direction. Both umbrellas receive the same tilt, spin and wind inputs._
+![The upper view shows two 28-rib umbrellas turning together. The lower close-ups show Procedural on the left and Physics on the right.](/assets/img/gifs/Jiangnan_Tassels.gif)
+_The two umbrellas receive the same wind, tilt and spin. Watch the lower right as the handle reverses. The tassels keep moving briefly, then swing back and settle at slightly different times._
 
-**Procedural** works across all seven collections and follows the current opening when you play, reverse or scrub. Choose this mode when timing changes frequently or a shot must match across repeated takes. It uses the live pose, so you do not need to select an opening clip.
+**Try exhibit 3.** Open `L_Collections`, press **Play**, click the viewport and press **3**. Each umbrella has 28 ribs, 14 Blossom tassels and a Jade pendant. The lower row in the GIF enlarges the same frames. [Jump to the comparison at 00:48 on YouTube](https://youtu.be/cUtIBWb8ejA?t=48).
 
-**Physics** adds inertia and gravity in Play or Simulate. To reproduce the comparison, start with a copy of your actor.
+**Procedural** works across all seven collections. The fringe follows the current opening as you play, reverse or scrub. Choose it when you need repeatable timing across takes. You can key the motion without an opening clip.
+
+**Physics** responds to gravity, wind and movement in Play or Simulate. Small differences in mass and damping give each strand its own swing. To try it on a copy of your umbrella, follow these steps.
 
 1. Click **Store Look**. Under **07 Tassels**, click **Set Up 28-Rib Physics**. This selects **28 Ribs**, **Alternate Ribs**, **Blossom**, a visible **Jade** pendant and **Physics**. The paper, tints and pose are preserved.
 2. Start at unit actor scale with **Span Scale** and **Height Scale** both at `1`. Use **Alternate Ribs** for 14 tassels or **Every Rib** for 28. Keep **Blossom** and **Jade** for the simulated pieces.
-3. Start **Play** or **Simulate**. Set **Physics Weight** to `0` for animation and raise it toward `1` for full simulation. **Wind Influence** multiplies the wind force on the simulated silk and jade. Try `0` to isolate the effect of movement and gravity.
-4. After teleporting the umbrella, call **Reset Silk** to clear inertia. Allow a short warm-up before recording. Check fast folds, direction changes and long trims for intersections with the canopy and character.
+3. **Test inertia without wind.** Open the umbrella fully. Set **Physics Weight** to `1`. Set both **Wind Influence** and **Wind Strength** to `0`. In Play or Simulate, move the actor sideways by 12 cm over about 9 frames at 24 fps, then hold it still. The tips should keep moving after the handle stops, then swing back. If you use **Set Actor Location**, leave **Teleport** off for the move.
+4. **Tune the shot.** Restore **Wind Strength** to `0.35` and **Wind Influence** to `1` as a starting point. **Wind Influence** scales wind on the silk and jade. **Physics Weight** controls the simulation blend. Lower it to soften the response or set it to `0` to use the animated pose.
 
 ![Physics mode showing Physics Weight, Wind Influence and Reset Silk](/assets/img/photos/Jiangnan_Dynamic.png)
 _The two simulation settings appear when Physics is selected. The red exhibit uses 28 ribs. The supplied Wedding preset keeps its original 36-rib design._
 
-The attachment points follow the live opening before simulation. The actor creates `ABP_Tassels14` or `ABP_Tassels28` and `ABP_JadeDrop` as needed and releases them when no longer required. Their skeletons and physics assets sit beside the meshes under `Meshes/Skeletal/Tassels`. Keep those dependencies when migrating.
+**Fast openings, timeline jumps and cuts.** The attachment points follow the live opening. As the rim closes, the Blueprint reduces the swing. A rapid change in opening or rotation can briefly reduce the simulation weight to clear residual motion. Once the fully open pose steadies, allow about a quarter of a second for full influence to return. Use **Reset Silk** after a teleport and play a short lead-in before recording. Reserve resets for discontinuities so the strands keep their momentum during normal movement.
 
-Simulation depends on the time step. For a difficult cut, shorten the fringe, reduce the wind or simulation weight, or switch to Procedural and key the offsets. Automatic collision avoidance against a character's costume is outside the pack.
+**Clearance.** With decorative edging, the Blueprint adjusts the upper thread to give the flower room as the umbrella folds. The `RimThread` morph target works at all four LODs and needs no keys. Check the rim, hair and sleeves in the actual shot. Costume collision is up to your character setup. If the fringe catches, shorten **Fringe Length**, reduce wind or lower **Physics Weight**.
+
+**Migration.** The actor creates `ABP_Tassels14` or `ABP_Tassels28` and `ABP_JadeDrop` as needed and releases them when no longer required. Keep their skeletons and physics assets with the meshes under `Meshes/Skeletal/Tassels`. Simulation depends on the time step. For frame-exact retiming, switch to **Procedural** and key the offsets.
 
 ## 7. Choose detail and render a shot
 
@@ -436,6 +444,6 @@ To compare the designs, jump to the middle of each portrait in `LS_SevenFilms`. 
 - **The designer is editing the previous umbrella.** Select the new actor, press **Edit selected umbrella** again and read the label above the collection buttons.
 - **The rig moves but the umbrella stays still.** Re-enable **Use Board** after any pose shortcut. Check that the actor's Board owns the rig track. Remove competing **Open Amount** keys and check the playback range.
 - **The preview differs when paused.** Check that `EUB_ParasolPreview` migrated with the core folder. Reopen the editor, open only the intended Sequence and scrub from frame 0. Use **Read Board** to inspect the pose or **Refresh Pose** after a scripted change.
-- **The fringe has no simulated motion.** Check the density, **28 Ribs**, **Blossom**, **Jade**, **Silk Mode** and **Physics Weight**. Start Play or Simulate. Use **Reset Silk** after moving the actor abruptly.
+- **The fringe barely moves.** Check **28 Ribs**, **Blossom**, **Jade** and **Silk Mode → Physics**. Choose **Alternate Ribs** or **Every Rib**. Run the wind-free test in Section 6.2. If the tips stop with the handle, check for a per-frame teleport or **Reset Silk** call. After a timeline jump, let playback continue before judging the swing.
 - **A baked spin loses a full turn.** Check that the exported animation preserved its attribute curves and bake scale. Compare against the original continuous Spin keys before reducing keys.
 - **The final render always uses the highest detail.** Check both the actor's **LOD Mode** and the job's **Use LODZero** override. Inspect a test frame from the render job.

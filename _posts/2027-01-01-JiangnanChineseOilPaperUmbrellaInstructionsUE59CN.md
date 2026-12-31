@@ -16,6 +16,10 @@ image:
 
 **《江南》（Jiangnan）** 是一套适用于 Unreal Engine 5.9 的可自由组合的中式油纸伞资产。整把伞由一个蓝图 `BP_SevenSeries` 以握持点为基准组装。你可以从一款成品伞开始，按名称更换配件，再根据镜头节奏调整开合速度。
 
+[在 YouTube 观看完整演示](https://youtu.be/cUtIBWb8ejA)，了解七大系列的外观、蓝图换装、Control Rig 开合、流苏物理和整伞 LOD 切换。
+
+{% include embed/youtube.html id='cUtIBWb8ejA' %}
+
 | 江南烟雨 · 柳枝 | 仙侠清梦 · 紫藤 | 暗夜江湖 · 凤凰 |
 | :---: | :---: | :---: |
 | ![浅色伞面上的柳枝](/assets/img/photos/Jiangnan_Jiangnan.jpg) | ![逆光下的紫藤与花瓣](/assets/img/photos/Jiangnan_Dream.jpg) | ![黑色伞面上的金色凤凰](/assets/img/photos/Jiangnan_Night.jpg) |
@@ -351,24 +355,28 @@ _关闭 Use Board 后，可以在 00 Start Here、05 Pose、06 Wind 和 07 Tasse
 
 ### 6.2 对比 Procedural 和 Physics
 
-![运行时两把相同的 28 骨伞，左侧流苏为程序风摆，右侧为物理模拟](/assets/img/gifs/Jiangnan_Tassels.gif)
-_在 L_Collections 中按 3。伞柄改变运动方向时，注意观察流苏末端和玉佩的反应。两把伞使用相同的倾斜、旋转和风力输入。_
+![上排两把 28 骨伞同步转动，下排放大伞沿，左侧为 Procedural 程序风摆，右侧为 Physics 物理模拟](/assets/img/gifs/Jiangnan_Tassels.gif)
+_两把伞的风力、倾斜和旋转输入相同。伞柄转向时，观察右下方的流苏。它们会沿原方向继续摆动一小段，再各自回摆，停下来的时间略有不同。_
 
-**Procedural（程序风摆）** 适用于七大系列。无论正放、倒放还是拖动时间轴，流苏都会跟随当前开合度。需要频繁改变动作节奏，或要求多次拍摄时动作一致的镜头，适合使用这种模式。流苏根据实时姿态计算，无需指定开伞动画片段。
+**在第 3 展台试一试。** 打开 `L_Collections`，按 **Play**，单击游戏视口，再按数字键 **3**。两把伞均为 28 骨，各挂 14 条花形流苏和一枚玉佩。动图下排是同一帧的伞沿放大画面。[从 YouTube 视频的 00:48 开始看对比](https://youtu.be/cUtIBWb8ejA?t=48)。
 
-**Physics（物理模拟）** 在 Play 或 Simulate 时加入惯性和重力效果。要复现展台中的对比，请先复制一把伞，再对副本执行以下操作。
+**Procedural（程序风摆）** 适用于七大系列。正放、倒放或拖动时间轴时，流苏都会跟随当前开合度。需要反复调整节奏，或要求多次拍摄时动作一致，可以选这个模式。直接为控件打关键帧即可，无需开伞动画片段。
+
+**Physics（物理模拟）** 在 Play 或 Simulate 时响应重力、风力和伞的运动。每条流苏的质量和阻尼略有差异，回摆节奏也会有所不同。可以复制一把伞，在副本上按以下步骤试用。
 
 1. 单击 **Store Look**。在 **07 Tassels** 中单击 **Set Up 28-Rib Physics**，蓝图会选择 **28 Ribs**、**Alternate Ribs**、**Blossom** 和 **Physics**，并显示 **Jade** 玉佩。原有伞面、染色和姿态都会保留。
 2. 先将 Actor 的缩放保持为 1，**Span Scale** 和 **Height Scale** 也都设为 `1`。选择 **Alternate Ribs** 可挂 14 条流苏，选择 **Every Rib** 可挂 28 条。需要模拟的流苏和挂坠请保持为 **Blossom** 和 **Jade**。
-3. 启动 **Play** 或 **Simulate**。将 **Physics Weight** 设为 `0` 时，完全由动画驱动。逐渐提高到 `1` 时，过渡到完全由物理模拟驱动。**Wind Influence** 是作用于丝穗和玉佩的风力乘数。可以先设为 `0`，单独观察运动和重力的影响。
-4. 瞬移伞 Actor 后，调用 **Reset Silk** 清除之前的惯性。正式录制前，先让模拟运行一小段时间。重点检查快速收伞、突然转向和使用长流苏时，伞面、流苏与角色之间是否穿插。
+3. **关风测试惯性。** 完全撑开伞，将 **Physics Weight** 设为 `1`，**Wind Influence** 和 **Wind Strength** 都设为 `0`。在 Play 或 Simulate 中，以 24 fps 为例，用约 9 帧将整把伞横移 12 厘米，然后停住。伞柄停住后，穗尖应继续向前摆动，再向回摆。如果使用蓝图节点 **Set Actor Location**，连续移动时请关闭 **Teleport**。
+4. **调整镜头效果。** 可以先把 **Wind Strength** 调回 `0.35`，将 **Wind Influence** 设为 `1`。**Wind Influence** 控制风对丝穗和玉佩的影响。**Physics Weight** 控制物理模拟的混合权重。想让动作柔和一些，可以降低权重，设为 `0` 时完全使用动画姿态。
 
 ![Physics 模式下的物理权重、风力影响和重置流苏按钮](/assets/img/photos/Jiangnan_Dynamic.png)
 _选择 Physics 后会显示两项模拟参数。展台上的红伞采用 28 骨，随附的 Wedding 预设仍保留原有的 36 骨款式。_
 
-每次物理模拟前，挂点会先跟随当前的开合度更新。蓝图按需创建 `ABP_Tassels14` 或 `ABP_Tassels28`，以及 `ABP_JadeDrop` 的动画实例，并在不再需要时将其释放。对应的骨架和物理资产与网格体一起放在 `Meshes/Skeletal/Tassels` 下。迁移时请保留这些依赖项。
+**快速开合、跳帧与切镜。** 挂点实时跟随伞的开合度。收伞时，蓝图会随伞缘收拢减小摆幅。开合度或旋转突然变化时，蓝图会暂时降低模拟权重，清除残余惯性。伞完全撑开且姿态稳定后，可预留约四分之一秒让物理效果恢复。瞬移后调用 **Reset Silk**，录制前先预播一小段。正常移动时请保留惯性，避免每帧重置。
 
-模拟结果会受时间步长影响。个别镜头难以控制时，可以缩短流苏、减小风力或物理权重，也可以切回 Procedural，手动给摆角设置关键帧。资产未包含针对角色服装的自动避碰功能。
+**减少穿插。** 装有镶边时，蓝图会自动调整上端挂绳的长度，给花饰留出空间。四级 LOD 都支持 `RimThread` 形态目标，无需手动打帧。请结合实际镜头检查伞沿、头发和袖口。角色服装的碰撞需要在角色侧设置。出现穿插时，可以缩短 **Fringe Length**、减小风力或降低 **Physics Weight**。
+
+**迁移依赖。** 蓝图按需创建 `ABP_Tassels14` 或 `ABP_Tassels28`，以及 `ABP_JadeDrop` 的动画实例，并在不再需要时释放。迁移时请保留 `Meshes/Skeletal/Tassels` 下网格体对应的骨架和物理资产。模拟结果会受时间步长影响。需要精确到帧地调整节奏时，可切换到 **Procedural**，手动给摆角设置关键帧。
 
 ## 7. 选择细节层级与渲染镜头
 
@@ -436,6 +444,6 @@ _四个固定档位的面数对应展台上挂有 14 条流苏的江南烟雨款
 - **设计器还在编辑上一把伞。** 选中新伞，再次单击 **Edit selected umbrella**，核对系列按钮上方的目标名称。
 - **控制板在动，伞却不动。** 使用姿态快捷按钮后，请重新启用 **Use Board**。确认控制绑定轨道使用的是伞 Actor 自带的 Board 组件。移除同时控制开合度的 **Open Amount** 关键帧，并检查播放范围。
 - **暂停时的预览与播放时不一致。** 检查 `EUB_ParasolPreview` 是否随核心文件夹一起迁移。重新打开编辑器，只打开要检查的序列，从第 0 帧开始拖动时间轴。可用 **Read Board** 读取当前姿态，或在脚本修改属性后调用 **Refresh Pose**。
-- **流苏没有物理运动。** 检查流苏密度、**28 Ribs**、**Blossom**、**Jade**、**Silk Mode** 和 **Physics Weight**。启动 Play 或 Simulate。突然移动伞 Actor 后，使用 **Reset Silk** 清除惯性。
+- **流苏几乎不动。** 确认已选择 **28 Ribs**、**Blossom**、**Jade** 和 **Silk Mode → Physics**，并将流苏密度设为 **Alternate Ribs** 或 **Every Rib**。按第 6.2 节关风测试。如果穗尖和伞柄同时停住，请检查是否每帧都在瞬移或调用 **Reset Silk**。时间轴跳帧后，先连续播放一小段再观察摆幅。
 - **烘焙后自转少了一整圈。** 检查导出的动画是否保留了属性曲线和烘焙缩放值。精简关键帧前，先与原始的连续 Spin 角度关键帧对比。
 - **最终渲染始终使用最高细节。** 同时检查伞 Actor 上的 **LOD Mode** 和渲染任务中的 **Use LODZero** 覆盖选项。用该任务试渲染一帧，确认实际效果。
